@@ -37,3 +37,4 @@
 *.user
 *.log
 /MoveTest/MoveTest/x64
+*.pdb
