@@ -1,10 +1,13 @@
 #include "Game.h"
 
+/**
+*	Game class constructor / destructor
+*/
 Game::Game()
 {
 	initVariables();
 	initWindow();
-	initShapes();
+	initObjects();
 }
 
 Game::~Game()
@@ -12,7 +15,9 @@ Game::~Game()
 	delete this->window;
 }
 
-// Private functions
+/**
+*	Private functions
+*/
 void Game::initVariables()
 {
 	// initialize variables
@@ -27,32 +32,28 @@ void Game::initWindow()
 	this->window = new sf::RenderWindow(this->video_mode, "Game Proto");
 }
 
-void Game::initShapes()
+void Game::initObjects()
 {
 	// initialize shapes
-	this->l_triangle.setPointCount(3);
-	this->r_triangle.setPointCount(3);
-
-	sf::Vector2u center = sf::Vector2u(this->window_size.x / 2, this->window_size.y / 2);
-
-	this->l_triangle.setPoint(0, sf::Vector2f(center.x, center.y));
-	this->l_triangle.setPoint(1, sf::Vector2f(center.x - 9.f, center.y + 9.f));
-	this->l_triangle.setPoint(2, sf::Vector2f(center.x, center.y + 5.f));
-
-	this->r_triangle.setPoint(0, sf::Vector2f(center.x, center.y));
-	this->r_triangle.setPoint(1, sf::Vector2f(center.x + 9.f, center.y + 9.f));
-	this->r_triangle.setPoint(2, sf::Vector2f(center.x, center.y + 5.f));
-	this->l_triangle.setFillColor(sf::Color::Green);
-	this->r_triangle.setFillColor(sf::Color::Green);
+	this->player = new Player(*this);
 }
 
-// Getters / Setters
-const bool Game::running() const
+/**
+*	Getters / Setters
+*/
+bool Game::getRunStatus() const
 {
 	return this->window->isOpen();
 }
 
-// Public functions
+sf::Vector2u Game::getWindowSize() const
+{
+	return this->window_size;
+}
+
+/**
+*	Public functions
+*/
 void Game::pollEvents()
 {
 	// poll events
@@ -82,14 +83,25 @@ void Game::update()
 	pollEvents();
 }
 
+void Game::drawPlayer()
+{
+	this->window->draw(this->player->l_triangle);
+	this->window->draw(this->player->r_triangle);
+}
+
+void Game::draw()
+{
+	// draw implementation
+	drawPlayer();
+}
+
 void Game::render()
 {
-	// render implementation
+	// clear the screen - default black
 	this->window->clear(sf::Color::Black);
 
 	// draw everything here...
-	this->window->draw(this->l_triangle);
-	this->window->draw(this->r_triangle);
+	draw();
 
 	// tell the window we're done drawing
 	this->window->display();
